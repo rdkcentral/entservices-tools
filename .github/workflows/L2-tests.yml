@@ -11,7 +11,7 @@ on:
 env:
   BUILD_TYPE: Debug
   THUNDER_REF: "R4_4-RDK"
-  INTERFACES_REF: "develop"
+  INTERFACES_REF: "main"
   AUTOMATICS_UNAME: ${{ secrets.AUTOMATICS_UNAME}}
   AUTOMATICS_PASSCODE: ${{ secrets. AUTOMATICS_PASSCODE}}
   RDK_SERVICE_L2_TEST: "OFF"
@@ -103,7 +103,7 @@ jobs:
         with:
           repository: rdkcentral/entservices-testframework
           path: entservices-testframework
-          ref: develop
+          ref: 2.1.7
 
       - name: Checkout googletest
         if: steps.cache.outputs.cache-hit != 'true'
@@ -604,7 +604,7 @@ jobs:
           genhtml
           -o coverage
           -t "entservices-tools coverage"
-          filtered_coverage.info || true
+          filtered_coverage.info
 
       - name: Upload artifacts
         if: ${{ !env.ACT && env.RDK_SERVICE_L2_TEST == 'ON'}}
